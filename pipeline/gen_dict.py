@@ -163,7 +163,8 @@ def main():
     all_tokens = []
     all_seen = set()
 
-    # 1a. 中文白名单（dict.txt）: corpus 里至少出现 1 次
+    # 1a. 中文白名单（dict.txt）: 多字词要求 corpus 里至少出现 3 次；  
+    # 单字不受词频限制——单字是兜底单元，被过滤会导致该字永远无法输入  
     # 字符必须全部落在 CJK Unified (U+4E00-U+9FFF)，且不在日文黑名单内
     cn_kept = cn_dropped_freq = cn_dropped_nonstd = 0
     cn_removed = []
@@ -175,7 +176,7 @@ def main():
             cn_dropped_nonstd += 1
             cn_removed.append(w)
             continue
-        if freq.get(w, 0) < 3:
+        if len(w) > 1 and freq.get(w, 0) < 3:
             cn_dropped_freq += 1
             cn_removed.append(w)
             continue
